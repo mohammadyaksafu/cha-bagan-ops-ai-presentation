@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHA-BAGAN OPS AI — Team QUAD Cortex</title>
+<meta name="description" content="CHA-BAGAN OPS AI: an agentic AI incident commander for a service mesh. Presentation by Team QUAD Cortex, AI Builders Hackathon 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="deck" id="deck" aria-live="polite">
+
+<!-- ===================== 01 INTRODUCTION ===================== -->
+
+<section class="slide dark cover" data-chapter="0" aria-label="Cover">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="gridbg"></div>
+  <svg class="leaf" viewBox="0 0 520 520" aria-hidden="true">
+    <path class="draw" d="M260 480 C 80 400 40 200 260 40 C 480 200 440 400 260 480 Z"/>
+    <path class="draw2" d="M260 480 L260 90"/>
+    <path class="draw2" d="M260 360 L170 280 M260 300 L350 220 M260 230 L190 170 M260 400 L340 330"/>
+    <circle class="pulse" cx="260" cy="90" r="9"/><circle class="pulse" cx="170" cy="280" r="7"/><circle class="pulse" cx="350" cy="220" r="7"/><circle class="pulse" cx="340" cy="330" r="7"/>
+  </svg>
+  <p class="eyebrow a" style="--d:0">Team QUAD Cortex · AI Builders Hackathon 2026</p>
+  <h1 class="words" style="font-size:150px">CHA-BAGAN<br><span class="hi">OPS AI</span></h1>
+  <p class="lede a" style="--d:4;max-width:1050px">An agentic AI incident commander for a service mesh: it finds what <i>really</i> broke, proves why, and fixes it safely.</p>
+  <div class="pipeline a" style="--d:6">
+    <span class="chip" style="--i:0">Collect</span><span class="chip" style="--i:1">Observe</span><span class="chip" style="--i:2">Correlate</span><span class="chip" style="--i:3">Attribute</span><span class="chip" style="--i:4">Decide</span><span class="chip" style="--i:5">Remediate</span><span class="chip" style="--i:6">Verify</span><span class="chip" style="--i:7">Learn</span>
+  </div>
+  <p class="small a" style="--d:8;margin-top:36px">MU CSE Fest · Metropolitan University, Sylhet · Powered by Phitron</p>
+</section>
+
+<section class="slide dark divider" data-chapter="0" aria-label="Chapter 1: Introduction">
+  <div class="big">01</div>
+  <p class="eyebrow a" style="--d:0">Chapter one</p>
+  <h1 class="words">Introduction</h1>
+  <div class="line"></div>
+  <p class="lede a" style="--d:4">Who we are, and what we built in one sentence.</p>
+</section>
+
+<section class="slide light" data-chapter="0" aria-label="The team">
+  <p class="eyebrow a" style="--d:0">The team</p>
+  <h2 class="words">QUAD Cortex: four builders, one incident commander</h2>
+  <div class="grid g4" style="margin-top:64px">
+    <div class="card member a" style="--d:2"><div class="avatar" style="--d:2"><b>MY</b></div><h3>Md Yak Safu</h3></div>
+    <div class="card member a" style="--d:3"><div class="avatar" style="--d:3"><b>AI</b></div><h3>Ashraful Islam</h3></div>
+    <div class="card member a" style="--d:4"><div class="avatar" style="--d:4"><b>JS</b></div><h3>Junayed Siddique</h3></div>
+    <div class="card member a" style="--d:5"><div class="avatar" style="--d:5"><b>AC</b></div><h3>Ayman Chowdhury</h3></div>
+  </div>
+  <p class="small a" style="--d:7;margin-top:auto">Fictional domain: “Kolapata Pay” and every service, person and record in the project are hypothetical.</p>
+</section>
+
+<section class="slide dark" data-chapter="0" aria-label="What we built">
+  <p class="eyebrow a" style="--d:0">What we built</p>
+  <h2 class="words">One console that runs the whole incident</h2>
+  <div class="split">
+    <div class="steps">
+      <p class="txt a left" style="--d:2">An operator console in <b>English and বাংলা</b>, two API servers, a worker and a real observability stack.</p>
+      <div class="step a left" style="--d:3"><div class="badge">1</div><p class="txt">Every number is computed by deterministic code</p></div>
+      <div class="step a left" style="--d:4"><div class="badge">2</div><p class="txt">AI explains and plans, only from computed facts</p></div>
+      <div class="step a left" style="--d:5"><div class="badge">3</div><p class="txt">Humans approve; every action is audited</p></div>
+      <div class="step a left" style="--d:6"><div class="badge">4</div><p class="txt">Live on our server, deployed on every green build</p></div>
+    </div>
+    <div class="shot"><img src="assets/02-dashboard.png" alt="CHA-BAGAN dashboard with active incidents and fleet health"></div>
+  </div>
+</section>
+
+<!-- ===================== 02 PROBLEM STATEMENT ===================== -->
+
+<section class="slide dark divider" data-chapter="1" aria-label="Chapter 2: Problem statement">
+  <div class="big">02</div>
+  <p class="eyebrow a" style="--d:0">Chapter two</p>
+  <h1 class="words">Problem statement</h1>
+  <div class="line"></div>
+  <p class="lede a" style="--d:4">When a service mesh breaks at 3 a.m., the obvious answer is usually wrong.</p>
+</section>
+
+<section class="slide dark" data-chapter="1" aria-label="The incident">
+  <p class="eyebrow a" style="--d:0">The incident</p>
+  <h2 class="words">Payments fail, but payments isn’t what broke</h2>
+  <svg viewBox="0 0 1664 470" width="1664" height="470" style="margin-top:40px" aria-label="Users call payments-api, which calls ledger-service through an Envoy sidecar. A config change lowered maxConnections from 200 to 20, so Envoy rejects many calls with 503 UO, and payments-api returns those errors to users.">
+    <path class="wire" d="M220 300 H330 M590 300 H700 M940 300 H1050"/>
+    <path class="flow" d="M220 300 H330 M590 300 H700 M940 300 H1050"/>
+    <path class="wire" d="M820 150 V245"/><path class="flow tele" d="M820 150 V245"/>
+    <!-- packets -->
+    <g><circle r="10" fill="#34C47F"><animateMotion dur="3s" repeatCount="indefinite" path="M110 300 H1190"/></circle>
+       <circle r="10" fill="#34C47F"><animateMotion dur="3s" begin="1s" repeatCount="indefinite" path="M110 300 H1190"/></circle>
+       <circle r="10" fill="#E5675A"><animateMotion dur="3s" begin=".5s" repeatCount="indefinite" path="M110 300 H820 H110"/></circle>
+       <circle r="10" fill="#E5675A"><animateMotion dur="3s" begin="2s" repeatCount="indefinite" path="M110 300 H820 H110"/></circle></g>
+    <g class="node" style="--d:1"><rect x="0" y="245" width="220" height="110" rx="18"/><text class="t" x="110" y="292" text-anchor="middle">Users</text><text class="s" x="110" y="326" text-anchor="middle">checkout</text></g>
+    <g class="node live" style="--d:2"><rect x="330" y="245" width="260" height="110" rx="18" style="stroke:#E5675A"/><text class="t" x="460" y="292" text-anchor="middle">payments-api</text><text class="s" x="460" y="326" text-anchor="middle">returns the 503s</text></g>
+    <g class="node" style="--d:3"><rect x="700" y="245" width="240" height="110" rx="18"/><text class="t" x="820" y="292" text-anchor="middle">Envoy</text><text class="s" x="820" y="326" text-anchor="middle">sidecar proxy</text></g>
+    <g class="node" style="--d:4"><rect x="1050" y="245" width="280" height="110" rx="18"/><text class="t" x="1190" y="292" text-anchor="middle">ledger-service</text><text class="s" x="1190" y="326" text-anchor="middle">healthy, 200 ms</text></g>
+    <g class="node hot" style="--d:5"><rect x="600" y="30" width="440" height="120" rx="18"/><text class="t" x="820" y="80" text-anchor="middle">DestinationRule change</text><text class="s mono" x="820" y="118" text-anchor="middle">maxConnections: 200 → 20</text></g>
+    <g class="node" style="--d:6"><text x="820" y="420" text-anchor="middle" font-size="30" font-weight="700" fill="#E5675A">503 UO · ~45% of calls rejected<animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></text></g>
+  </svg>
+  <p class="txt a" style="--d:7;margin-top:auto">The service returning errors is the <b class="bad">victim</b>. The real cause is one field, in one config object, changed by one commit.</p>
+</section>
+
+<section class="slide dark" data-chapter="1" aria-label="Three traps">
+  <p class="eyebrow a" style="--d:0">Why it’s hard</p>
+  <h2 class="words">Three traps every responder falls into</h2>
+  <div class="grid g3" style="margin-top:56px">
+    <div class="card a" style="--d:2">
+      <h3>1 · The dashboard lies</h3>
+      <p class="small">Dashboard error rate</p><div class="meter"><i class="m1"></i></div><p class="num amb" style="font-size:56px">14.2%</p>
+      <p class="small">Real user-visible rate</p><div class="meter"><i class="m2"></i></div><p class="num" style="font-size:56px">0.7%</p>
+      <p class="small">Canary and mesh-rejected traffic must be excluded.</p>
+    </div>
+    <div class="card a" style="--d:3">
+      <h3>2 · The victim isn’t the cause</h3>
+      <div class="victim"><span class="v">payments-api</span><span>←</span></div>
+      <div class="victim"><span class="c">DestinationRule / ledger-service</span></div>
+      <p class="small" style="margin-top:14px">The failing service is usually not the broken thing. Restarting payments-api fixes nothing.</p>
+    </div>
+    <div class="card a" style="--d:4">
+      <h3>3 · A fix can make it worse</h3>
+      <svg class="loop" viewBox="0 0 180 180" aria-label="A loop: fix, revert, fix again">
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#2C5446" stroke-width="6"/>
+        <g class="spin"><path d="M90 20 A70 70 0 0 1 160 90" fill="none" stroke="#F0A93B" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="90" r="9" fill="#F0A93B"/></g>
+        <text x="90" y="98" text-anchor="middle" font-size="26" font-weight="700" fill="#F5F3EA">FLAP</text>
+      </svg>
+      <p class="small">A fix that fights a GitOps self-heal controller gets reverted again and again.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide light" data-chapter="1" aria-label="Five questions">
+  <p class="eyebrow a" style="--d:0">The challenge</p>
+  <h2 class="words">Five questions, answered in order, with proof</h2>
+  <table class="tbl">
+    <tr style="--d:1"><td>1</td><td><b>Did anything user-visible break?</b> An honest SLI with every exclusion shown</td><td>R1</td></tr>
+    <tr style="--d:2"><td>2</td><td><b>What caused it?</b> The exact object, field and change, or “not enough evidence”</td><td>R2</td></tr>
+    <tr style="--d:3"><td>3</td><td><b>How bad is it?</b> Internal amplification separated from user impact</td><td>R3</td></tr>
+    <tr style="--d:4"><td>4</td><td><b>What is safe to do?</b> A recovery ladder and a safety chain in code</td><td>R4</td></tr>
+    <tr style="--d:5"><td>5</td><td><b>Did the fix work?</b> Execute once, verify, close only after recovery</td><td>R5–R6</td></tr>
+  </table>
+  <p class="small a" style="--d:7;margin-top:auto">The full build: 17 requirements (R1–R17) and 18 scenarios (A–R), each tracked by a closed GitHub issue.</p>
+</section>
+
+<!-- ===================== 03 OUR APPROACH ===================== -->
+
+<section class="slide dark divider" data-chapter="2" aria-label="Chapter 3: Our approach">
+  <div class="big">03</div>
+  <p class="eyebrow a" style="--d:0">Chapter three</p>
+  <h1 class="words">Our solving approach</h1>
+  <div class="line"></div>
+  <p class="lede a" style="--d:4">One principle, eight stages, one strict state machine.</p>
+</section>
+
+<section class="slide accent" data-chapter="2" aria-label="Principle">
+  <p class="eyebrow a" style="--d:0">The principle</p>
+  <h1 class="words" style="font-size:118px">AI proposes. Rules verify. Humans decide.</h1>
+  <div class="grid g3" style="margin-top:auto">
+    <div class="card a" style="--d:5"><h3>AI proposes</h3><p class="txt">LLM narrative and tool-calling planner · embeddings (M1) · log classifier (M2) · change intent (M3)</p></div>
+    <div class="card a" style="--d:6"><h3>Rules verify</h3><p class="txt">A deterministic core computes every number · schema or fail closed · evidence ids must exist</p></div>
+    <div class="card a" style="--d:7"><h3>Humans decide</h3><p class="txt">Approval gates · a learned policy that can only make the system more careful</p></div>
+  </div>
+</section>
+
+<section class="slide light" data-chapter="2" aria-label="Pipeline">
+  <p class="eyebrow a" style="--d:0">How it works</p>
+  <h2 class="words">Eight stages, one strict state machine</h2>
+  <div class="stages">
+    <div class="stage" style="--i:0"><p class="n">01</p><h3>Collect</h3><p class="small">OTel telemetry</p></div>
+    <div class="stage" style="--i:1"><p class="n">02</p><h3>Observe</h3><p class="small">Honest SLI</p></div>
+    <div class="stage" style="--i:2"><p class="n">03</p><h3>Correlate</h3><p class="small">Metrics, logs, traces</p></div>
+    <div class="stage" style="--i:3"><p class="n">04</p><h3>Attribute</h3><p class="small">Which change</p></div>
+    <div class="stage" style="--i:4"><p class="n">05</p><h3>Decide</h3><p class="small">Safety chain</p></div>
+    <div class="stage" style="--i:5"><p class="n">06</p><h3>Remediate</h3><p class="small">Execute once</p></div>
+    <div class="stage" style="--i:6"><p class="n">07</p><h3>Verify</h3><p class="small">Cause and symptom</p></div>
+    <div class="stage" style="--i:7"><p class="n">08</p><h3>Learn</h3><p class="small">From humans</p></div>
+  </div>
+  <div class="machine a" style="--d:6">
+    <p class="small">Incident lifecycle · an illegal transition is refused with HTTP <span class="mono">409</span></p>
+    <div class="states"><div class="track"></div><div class="token"></div>
+      <span>DETECTED</span><span>ATTRIBUTING</span><span>ATTRIBUTED</span><span>PLANNING</span><span>AWAITING_APPROVAL</span><span>EXECUTING</span><span>VERIFYING</span><span>RESOLVED</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 DEEP DISCUSSION ===================== -->
+
+<section class="slide dark divider" data-chapter="3" aria-label="Chapter 4: Deep discussion">
+  <div class="big">04</div>
+  <p class="eyebrow a" style="--d:0">Chapter four</p>
+  <h1 class="words">Deep discussion</h1>
+  <div class="line"></div>
+  <div class="toc a" style="--d:4"><span class="chip">Attribution</span><span class="chip">Safety chain</span><span class="chip">Outbox</span><span class="chip">Bounded agent</span><span class="chip">Live Lab</span><span class="chip">Architecture</span><span class="chip">ML</span><span class="chip">Proof</span></div>
+</section>
+
+<section class="slide dark" data-chapter="3" aria-label="Attribution">
+  <p class="eyebrow a" style="--d:0">Steps 1–4 · Detect and attribute</p>
+  <h2 class="words">Scenario A: the connection pool collapsed</h2>
+  <div class="split">
+    <div class="steps">
+      <div class="step a left" style="--d:2"><div class="badge">1</div><p class="txt">User-visible error rate <b class="hi">14.20%</b>, burning <b>142×</b> against a 14.4× page threshold</p></div>
+      <div class="step a left" style="--d:3"><div class="badge">2</div><p class="txt">Mechanism: <span class="mono">503 UO</span>, upstream connection-pool overflow</p></div>
+      <div class="step a left" style="--d:4"><div class="badge">3</div><p class="txt">Cause: commit <span class="mono">a41f9c2</span> lowered <span class="mono">maxConnections</span> 200 → 20</p></div>
+      <div class="step a left" style="--d:5"><div class="badge">4</div><p class="txt">Every claim cites metric, log, trace and config evidence</p></div>
+    </div>
+    <div class="shot"><img src="assets/03-incident-attribution.png" alt="Incident page with attribution, AI reasoning and the agent’s recommendation"></div>
+  </div>
+</section>
+
+<section class="slide light" data-chapter="3" aria-label="Safety chain">
+  <p class="eyebrow a" style="--d:0">Step 5 · Decide</p>
+  <h2 class="words">Every plan must pass a safety chain written in code</h2>
+  <div class="split" style="grid-template-columns:900px 1fr">
+    <div>
+      <div class="guards">
+        <div class="guard" style="--i:0"><span class="ok">✓</span>Kill switch off</div>
+        <div class="guard hold" style="--i:1"><span class="ok">!</span>Human changed it 4 min ago</div>
+        <div class="guard" style="--i:2"><span class="ok">✓</span>Not an emergency pattern</div>
+        <div class="guard" style="--i:3"><span class="ok">✓</span>No self-heal owner conflict</div>
+        <div class="guard" style="--i:4"><span class="ok">✓</span>Idempotency key unused</div>
+        <div class="guard" style="--i:5"><span class="ok">✓</span>Action is reversible</div>
+        <div class="guard" style="--i:6"><span class="ok">✓</span>Autonomy level allows it</div>
+        <div class="guard" style="--i:7"><span class="ok">✓</span>Learned human preference</div>
+        <div class="guard" style="--i:8"><span class="ok">✓</span>Change intent read (M3)</div>
+      </div>
+      <p class="verdict"><b class="amb">HOLD:</b> plan <span class="mono">roll_back</span> is safe, but a human must approve it.</p>
+    </div>
+    <div class="shot"><img src="assets/04-incident-plan-safety.png" alt="Incident plan with the safety chain and scores"></div>
+  </div>
+</section>
+
+<section class="slide dark ob" data-chapter="3" aria-label="Execute exactly once">
+  <p class="eyebrow a" style="--d:0">Steps 6–8 · Execute, verify, learn</p>
+  <h2 class="words">Execute exactly once, close only when verified</h2>
+  <svg viewBox="0 0 1664 420" width="1664" height="420" style="margin-top:50px" aria-label="The operator approves; the API writes the incident state and an outbox row in one transaction; the worker claims the row with a lease and applies the action once. A replayed request with the same idempotency key is ignored.">
+    <path class="wire" d="M220 200 H300 M560 200 H640 M940 200 H1020 M1260 200 H1340"/>
+    <path class="flow" d="M220 200 H300 M560 200 H640 M940 200 H1020 M1260 200 H1340"/>
+    <circle r="12" fill="#34C47F"><animateMotion dur="4s" repeatCount="indefinite" path="M110 200 H1490"/></circle>
+    <g><circle r="12" fill="#F0A93B"><animateMotion dur="4s" begin="2s" repeatCount="indefinite" path="M110 200 H1140"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.85;1" dur="4s" begin="2s" repeatCount="indefinite"/></circle></g>
+    <g class="node" style="--d:1"><rect x="0" y="145" width="220" height="110" rx="18"/><text class="t" x="110" y="192" text-anchor="middle">Operator</text><text class="s" x="110" y="226" text-anchor="middle">approves</text></g>
+    <g class="node" style="--d:2"><rect x="300" y="145" width="260" height="110" rx="18"/><text class="t" x="430" y="192" text-anchor="middle">API</text><text class="s" x="430" y="226" text-anchor="middle">state + outbox, 1 txn</text></g>
+    <g class="node live" style="--d:3"><rect x="640" y="125" width="300" height="150" rx="18"/><text class="t" x="790" y="175" text-anchor="middle">Outbox</text>
+      <rect x="680" y="200" width="60" height="44" rx="8" fill="#34C47F" stroke="none"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></rect>
+      <rect x="760" y="200" width="60" height="44" rx="8" fill="#2C5446" stroke="none"/><rect x="840" y="200" width="60" height="44" rx="8" fill="#2C5446" stroke="none"/></g>
+    <g class="node live" style="--d:4"><rect x="1020" y="145" width="240" height="110" rx="18"/><text class="t" x="1140" y="192" text-anchor="middle">Worker</text><text class="s" x="1140" y="226" text-anchor="middle">lease + key</text></g>
+    <g class="node hot" style="--d:5"><rect x="1340" y="145" width="300" height="110" rx="18"/><text class="t" x="1490" y="192" text-anchor="middle">Applied once</text><text class="s" x="1490" y="226" text-anchor="middle">then verified</text></g>
+    <g class="node" style="--d:6"><text x="1140" y="330" text-anchor="middle" font-size="26" font-weight="600" fill="#F0A93B">replayed key → ignored<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.5;.6;.9;1" dur="4s" repeatCount="indefinite"/></text></g>
+  </svg>
+  <div class="grid g3" style="margin-top:auto">
+    <p class="txt a" style="--d:6"><b class="hi">Survives</b> an API instance dying mid-request.</p>
+    <p class="txt a" style="--d:7"><b class="hi">Verifies</b> the cause is gone and the indicator recovered.</p>
+    <p class="txt a" style="--d:8"><b class="hi">Learns</b> from every human decision; every step is audited.</p>
+  </div>
+</section>
+
+<section class="slide dark" data-chapter="3" aria-label="Bounded agent">
+  <p class="eyebrow a" style="--d:0">The bounded AI agent</p>
+  <h2 class="words">The model picks each tool; code checks every call</h2>
+  <div class="split">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <div class="chips a left" style="--d:2"><span class="chip">query_metrics</span><span class="chip">query_logs</span><span class="chip">get_trace</span><span class="chip">list_changes</span><span class="chip">propose_attribution</span><span class="chip">propose_plan</span><span class="chip">apply_simulated_action</span><span class="chip">ask_operator</span></div>
+      <p class="txt a left" style="--d:4"><b class="amb">Refused</b> and fed back: tools outside the allowlist, conclusions before evidence, actions off the ladder.</p>
+      <p class="txt a left" style="--d:5">Budgets: 12 steps · 30 tools · 60k tokens · 300 s · 3 actions/hour, plus a <b>kill switch</b>.</p>
+      <div class="chips a left" style="--d:6"><span class="chip">L0 observe</span><span class="chip">L1 suggest</span><span class="chip">L2 with approval</span><span class="chip" style="background:#34C47F;color:#0E1C17">L3 in guardrails</span></div>
+    </div>
+    <div class="shot"><img src="assets/07-agent-live-run.png" alt="Live agent run with each step, the model’s reason and the guard decision"></div>
+  </div>
+</section>
+
+<section class="slide dark" data-chapter="3" aria-label="Live Lab">
+  <p class="eyebrow a" style="--d:0">Live Lab · not a fixture</p>
+  <h2 class="words">Real Git commit, real mesh, real fix</h2>
+  <div class="split" style="grid-template-columns:620px 1fr">
+    <svg class="orbit" viewBox="0 0 600 600" width="600" height="600" aria-label="A loop of six steps: Git push, GitOps sync, Envoy rejects with 503 UO, the worker detects, the agent opens a revert PR, and fresh traffic verifies the fix.">
+      <circle cx="300" cy="300" r="210" fill="none" stroke="#2C5446" stroke-width="4"/>
+      <circle cx="300" cy="300" r="210" class="flow" style="fill:none"/>
+      <circle r="14" fill="#F0A93B" style="filter:drop-shadow(0 0 12px #F0A93B)"><animateMotion dur="9s" repeatCount="indefinite" path="M300 90 A210 210 0 1 1 299.9 90"/></circle>
+      <g class="node" style="--d:1"><rect x="215" y="62" width="170" height="56" rx="28"/><text class="t" x="300" y="99" text-anchor="middle" style="font-size:22px">1 · Git push</text></g>
+      <g class="node" style="--d:2"><rect x="397" y="167" width="170" height="56" rx="28"/><text class="t" x="482" y="204" text-anchor="middle" style="font-size:22px">2 · GitOps sync</text></g>
+      <g class="node" style="--d:3"><rect x="397" y="377" width="170" height="56" rx="28" style="stroke:#E5675A"/><text class="t" x="482" y="414" text-anchor="middle" style="font-size:22px">3 · 503 UO</text></g>
+      <g class="node" style="--d:4"><rect x="215" y="482" width="170" height="56" rx="28"/><text class="t" x="300" y="519" text-anchor="middle" style="font-size:22px">4 · Detect</text></g>
+      <g class="node" style="--d:5"><rect x="33" y="377" width="170" height="56" rx="28"/><text class="t" x="118" y="414" text-anchor="middle" style="font-size:22px">5 · Revert PR</text></g>
+      <g class="node hot" style="--d:6"><rect x="33" y="167" width="170" height="56" rx="28"/><text class="t" x="118" y="204" text-anchor="middle" style="font-size:22px">6 · Verify</text></g>
+      <text x="300" y="290" text-anchor="middle" font-size="34" font-weight="700" fill="#F5F3EA">INC-LAB-n</text>
+      <text x="300" y="330" text-anchor="middle" font-size="22" fill="#C9D8D0">~115 req/s · real Envoy</text>
+    </svg>
+    <div class="shot"><img src="assets/09-live-lab.png" alt="Live Lab with real traffic, GitOps state and the incident"></div>
+  </div>
+</section>
+
+<section class="slide dark" data-chapter="3" aria-label="Architecture">
+  <p class="eyebrow a" style="--d:0">Architecture · live data flow</p>
+  <h2 class="words">Hexagonal core, two APIs, one reliable worker</h2>
+  <svg viewBox="0 0 1664 700" width="1664" height="640" style="margin-top:24px" aria-label="Requests flow from the React console through nginx and a load balancer to api-1 or api-2, which share a SQLite database in WAL mode with the worker. The Live Lab feeds the worker. The APIs and the worker send telemetry to an OpenTelemetry Collector, which feeds Prometheus, Loki and Tempo, all shown in Grafana.">
+    <!-- wires -->
+    <g class="wire">
+      <path d="M220 175 H300 M520 175 H600 M800 160 L880 85 M800 190 L880 265 M1080 85 L1180 160 M1080 265 L1180 190 M1300 360 V230 M1450 410 H1420"/>
+      <path d="M980 310 V400 H730 V520 M1180 440 H800 V520 M860 560 L940 510 M860 575 L940 590 M860 590 L940 670 M1140 510 L1220 570 M1140 590 H1220 M1140 670 L1220 610"/>
+    </g>
+    <path class="flow" d="M220 175 H300 M520 175 H600 M800 160 L880 85 M800 190 L880 265 M1080 85 L1180 160 M1080 265 L1180 190 M1300 360 V230 M1450 410 H1420"/>
+    <path class="flow tele" d="M980 310 V400 H730 V520 M1180 440 H800 V520 M860 560 L940 510 M860 575 L940 590 M860 590 L940 670 M1140 510 L1220 570 M1140 590 H1220 M1140 670 L1220 610"/>
+    <!-- request packets (green) -->
+    <circle r="11" fill="#34C47F"><animateMotion dur="3.2s" repeatCount="indefinite" path="M110 175 H700 L980 85 L1300 175"/></circle>
+    <circle r="11" fill="#34C47F"><animateMotion dur="3.2s" begin="1.06s" repeatCount="indefinite" path="M110 175 H700 L980 265 L1300 175"/></circle>
+    <circle r="11" fill="#34C47F"><animateMotion dur="3.2s" begin="2.13s" repeatCount="indefinite" path="M110 175 H700 L980 265 L1300 175"/></circle>
+    <!-- live lab packets (mint) -->
+    <circle r="10" fill="#9FE3C1"><animateMotion dur="2.6s" repeatCount="indefinite" path="M1557 410 H1300 V175"/></circle>
+    <circle r="10" fill="#9FE3C1"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M1557 410 H1300 V175"/></circle>
+    <!-- telemetry packets (amber) -->
+    <circle r="9" fill="#F0A93B"><animateMotion dur="4s" repeatCount="indefinite" path="M980 265 V400 H730 V575 L1040 510 L1320 590"/></circle>
+    <circle r="9" fill="#F0A93B"><animateMotion dur="4s" begin="1.3s" repeatCount="indefinite" path="M1300 410 V440 H800 V575 L1040 590 L1320 590"/></circle>
+    <circle r="9" fill="#F0A93B"><animateMotion dur="4s" begin="2.6s" repeatCount="indefinite" path="M980 265 V400 H730 V575 L1040 670 L1320 590"/></circle>
+    <!-- nodes -->
+    <g class="node" style="--d:1"><rect x="0" y="120" width="220" height="110" rx="18"/><text class="t" x="110" y="167" text-anchor="middle">Console</text><text class="s" x="110" y="201" text-anchor="middle">React · EN / বাংলা</text></g>
+    <g class="node" style="--d:2"><rect x="300" y="120" width="220" height="110" rx="18"/><text class="t" x="410" y="167" text-anchor="middle">nginx</text><text class="s" x="410" y="201" text-anchor="middle">console + /api</text></g>
+    <g class="node" style="--d:3"><rect x="600" y="120" width="200" height="110" rx="18"/><text class="t" x="700" y="167" text-anchor="middle">Load bal.</text><text class="s" x="700" y="201" text-anchor="middle">nginx LB</text></g>
+    <g class="node live failover" style="--d:4"><rect x="880" y="40" width="200" height="90" rx="18"/><text class="t" x="980" y="95" text-anchor="middle">api-1</text></g>
+    <g class="node live" style="--d:4"><rect x="880" y="220" width="200" height="90" rx="18"/><text class="t" x="980" y="275" text-anchor="middle">api-2</text></g>
+    <g class="node hot" style="--d:5"><rect x="1180" y="120" width="240" height="110" rx="18"/><text class="t" x="1300" y="167" text-anchor="middle">SQLite</text><text class="s" x="1300" y="201" text-anchor="middle">WAL · shared volume</text></g>
+    <g class="node live" style="--d:6"><rect x="1180" y="360" width="240" height="100" rx="18"/><text class="t" x="1300" y="403" text-anchor="middle">worker</text><text class="s" x="1300" y="435" text-anchor="middle">outbox · lab detector</text></g>
+    <g class="node" style="--d:7"><rect x="1450" y="360" width="214" height="100" rx="18"/><text class="t" x="1557" y="403" text-anchor="middle">Live Lab</text><text class="s" x="1557" y="435" text-anchor="middle">Envoy mesh</text></g>
+    <g class="node" style="--d:8"><rect x="600" y="520" width="260" height="110" rx="18"/><text class="t" x="730" y="567" text-anchor="middle">OTel Collector</text><text class="s" x="730" y="601" text-anchor="middle">OTLP in</text></g>
+    <g class="node" style="--d:9"><rect x="940" y="480" width="200" height="60" rx="14"/><text class="t" x="1040" y="519" text-anchor="middle" style="font-size:24px">Prometheus</text></g>
+    <g class="node" style="--d:9"><rect x="940" y="560" width="200" height="60" rx="14"/><text class="t" x="1040" y="599" text-anchor="middle" style="font-size:24px">Loki</text></g>
+    <g class="node" style="--d:9"><rect x="940" y="640" width="200" height="60" rx="14"/><text class="t" x="1040" y="679" text-anchor="middle" style="font-size:24px">Tempo</text></g>
+    <g class="node" style="--d:10"><rect x="1220" y="540" width="200" height="100" rx="18"/><text class="t" x="1320" y="598" text-anchor="middle">Grafana</text></g>
+    <g class="node" style="--d:11"><text x="0" y="560" font-size="24" fill="#C9D8D0">Core: pure domain logic</text><text x="0" y="598" font-size="24" fill="#C9D8D0">Adapters behind ports</text><text x="0" y="636" font-size="24" fill="#C9D8D0">import-linter enforces it</text></g>
+  </svg>
+  <div class="legend a" style="--d:10"><span><i style="background:#34C47F"></i>Requests (load-balanced)</span><span><i style="background:#F0A93B"></i>Telemetry (OTLP)</span><span><i style="background:#9FE3C1"></i>Live Lab signals</span><span><i style="background:#E5675A"></i>api-1 drops out: api-2 keeps serving</span></div>
+</section>
+
+<section class="slide light" data-chapter="3" aria-label="AI and ML layers">
+  <p class="eyebrow a" style="--d:0">AI and ML, layer by layer</p>
+  <h2 class="words">Each model has a job, and a guard behind it</h2>
+  <table class="tbl" style="margin-top:36px">
+    <tr style="--d:1"><td>LLM</td><td><b>Reasoning:</b> writes the narrative from computed facts; must match a JSON schema or fails closed to rules</td><td>core</td></tr>
+    <tr style="--d:2"><td>LLM</td><td><b>Planner:</b> picks the agent’s next tool by native tool calling; refused choices are fed back</td><td>agent</td></tr>
+    <tr style="--d:3"><td>M1</td><td><b>Embeddings:</b> MiniLM (quantized ONNX, CPU), meaning-level similarity, supporting signal only</td><td>ml</td></tr>
+    <tr style="--d:4"><td>M2</td><td><b>Log classifier:</b> reads lines no rule matched; macro-F1 0.73 on unseen wording; rule-verified</td><td>ml</td></tr>
+    <tr style="--d:5"><td>M3</td><td><b>Change intent:</b> reads the attributed commit (“hotfix” = deliberate); may only add caution</td><td>ml</td></tr>
+    <tr style="--d:6"><td>RL</td><td><b>Learning:</b> contextual bandit from human decisions; can only make decisions more careful</td><td>R14</td></tr>
+  </table>
+</section>
+
+<section class="slide dark" data-chapter="3" aria-label="Analysis and observability">
+  <p class="eyebrow a" style="--d:0">Part II · Analysis and observability</p>
+  <h2 class="words">Deeper analysis on a real observability stack</h2>
+  <div class="split">
+    <div class="steps">
+      <div class="step a left" style="--d:2"><div class="badge" style="font-size:19px">R7</div><p class="txt">Real OpenTelemetry Collector → Prometheus, Loki, Tempo</p></div>
+      <div class="step a left" style="--d:3"><div class="badge" style="font-size:19px">R8</div><p class="txt">Multi-window burn on 72 h counters, with resets and gaps</p></div>
+      <div class="step a left" style="--d:4"><div class="badge" style="font-size:19px">R9</div><p class="txt">Attribution across Git, GitOps, K8s audit and feature flags</p></div>
+      <div class="step a left" style="--d:5"><div class="badge" style="font-size:17px">R12</div><p class="txt">Verify cause and symptom, with a hold period</p></div>
+      <div class="step a left" style="--d:6"><div class="badge" style="font-size:17px">R13</div><p class="txt">The platform watches itself in Grafana</p></div>
+    </div>
+    <div class="shot"><img src="assets/11-analysis.png" alt="Advanced analysis with scores, correlation and cosine similarity"></div>
+  </div>
+</section>
+
+<section class="slide light" data-chapter="3" aria-label="Log Analyzer and voice chat">
+  <p class="eyebrow a" style="--d:0">For every operator</p>
+  <h2 class="words">Log Analyzer, chat and voice, in Bangla and English</h2>
+  <div class="grid g2" style="margin-top:44px">
+    <div class="a" style="--d:2;display:flex;flex-direction:column;gap:20px"><div class="shot"><img src="assets/14-log-analyzer.png" alt="Log Analyzer with the honest error rate and cited log lines"></div><h3>Log Analyzer</h3><p class="txt">Upload a real log; get the honest error rate and the root mechanism, with clickable line citations.</p></div>
+    <div class="a" style="--d:3;display:flex;flex-direction:column;gap:20px"><div class="shot"><img src="assets/15-bangla.png" alt="The console in Bangla"></div><h3>Ask CHA-BAGAN</h3><p class="txt">Read-only chat with voice in Bangla, English and 18 more languages.</p></div>
+  </div>
+</section>
+
+<section class="slide dark" data-chapter="3" aria-label="Proof">
+  <p class="eyebrow a" style="--d:0">Proof</p>
+  <h2 class="words">Tested end to end, deployed on every green build</h2>
+  <div class="grid g3" style="margin-top:52px">
+    <div class="card stat a zoom" style="--d:2"><p class="num"><span data-count="86">0</span></p><p class="txt">pytest tests pass</p></div>
+    <div class="card stat a zoom" style="--d:3"><p class="num"><span data-count="31">0</span>/31</p><p class="txt">Part II analysis checks</p></div>
+    <div class="card stat a zoom" style="--d:4"><p class="num"><span data-count="31">0</span>/31</p><p class="txt">platform checks (outbox, failover)</p></div>
+    <div class="card stat a zoom" style="--d:5"><p class="num"><span data-count="29">0</span>/29</p><p class="txt">control checks</p></div>
+    <div class="card stat a zoom" style="--d:6"><p class="num"><span data-count="106">0</span>/106</p><p class="txt">speech checks</p></div>
+    <div class="card stat a zoom" style="--d:7"><p class="num">0</p><p class="txt">architecture contracts broken</p></div>
+  </div>
+  <p class="small a" style="--d:9;margin-top:auto">CI on every push: contracts, pytest, frontend typecheck and build, Docker build. CD to the VPS on <span class="mono">main</span> once green.</p>
+</section>
+
+<!-- ===================== 05 FINISH ===================== -->
+
+<section class="slide dark divider" data-chapter="4" aria-label="Chapter 5: Finish">
+  <div class="big">05</div>
+  <p class="eyebrow a" style="--d:0">Chapter five</p>
+  <h1 class="words">Finish</h1>
+  <div class="line"></div>
+  <p class="lede a" style="--d:4">Try it live, then ask us anything.</p>
+</section>
+
+<section class="slide light" data-chapter="4" aria-label="Try it live">
+  <p class="eyebrow a" style="--d:0">Try it live</p>
+  <h2 class="words">Everything runs on our server today</h2>
+  <div class="links">
+    <a class="link a" style="--d:2" href="http://165.99.219.251:8096/" target="_blank" rel="noopener"><b>Operator console</b><span>165.99.219.251:8096</span></a>
+    <a class="link a" style="--d:3" href="http://165.99.219.251:8096/api/docs" target="_blank" rel="noopener"><b>API docs (Swagger)</b><span>165.99.219.251:8096/api/docs</span></a>
+    <a class="link a" style="--d:4" href="http://165.99.219.251:8096/mywork/" target="_blank" rel="noopener"><b>Judges’ evidence page</b><span>165.99.219.251:8096/mywork/</span></a>
+    <a class="link a" style="--d:5" href="https://github.com/mohammadyaksafu/muhackathon-one-site" target="_blank" rel="noopener"><b>Source code</b><span>github.com/mohammadyaksafu/muhackathon-one-site</span></a>
+  </div>
+  <div class="grid g3" style="margin-top:36px">
+    <div class="card a" style="--d:6"><h3 class="mono" style="font-size:26px">admin / admin123</h3><p class="small">Platform engineer: everything</p></div>
+    <div class="card a" style="--d:7"><h3 class="mono" style="font-size:26px">sre / sre123</h3><p class="small">SRE on-call: approve, execute, verify</p></div>
+    <div class="card a" style="--d:8"><h3 class="mono" style="font-size:26px">viewer / viewer123</h3><p class="small">Service owner: read only</p></div>
+  </div>
+</section>
+
+<section class="slide dark thanks cover" data-chapter="4" aria-label="Thank you">
+  <div class="blob b1"></div><div class="gridbg"></div>
+  <div class="confetti" aria-hidden="true">
+    <i style="--i:0;left:8%;background:#34C47F"></i><i style="--i:1;left:17%;background:#F0A93B"></i><i style="--i:2;left:26%;background:#9FE3C1"></i><i style="--i:3;left:35%;background:#34C47F"></i><i style="--i:4;left:44%;background:#F0A93B"></i><i style="--i:5;left:53%;background:#9FE3C1"></i><i style="--i:6;left:62%;background:#34C47F"></i><i style="--i:7;left:71%;background:#F0A93B"></i><i style="--i:8;left:80%;background:#9FE3C1"></i><i style="--i:9;left:89%;background:#34C47F"></i><i style="--i:10;left:94%;background:#F0A93B"></i><i style="--i:11;left:4%;background:#9FE3C1"></i>
+  </div>
+  <p class="eyebrow a" style="--d:0">Team QUAD Cortex</p>
+  <h1 class="words">Thank you. <span class="hi">Questions?</span></h1>
+  <div class="chips a" style="--d:5;margin-top:56px"><span class="chip">Md Yak Safu</span><span class="chip">Ashraful Islam</span><span class="chip">Junayed Siddique</span><span class="chip">Ayman Chowdhury</span></div>
+  <p class="txt a" style="--d:7;margin-top:32px">CHA-BAGAN OPS AI · AI Builders Hackathon 2026</p>
+</section>
+
+<!-- chrome -->
+<div class="progress"><i id="prog"></i></div>
+<nav class="bar" id="bar" aria-label="Presentation navigation">
+  <div class="chapters" id="chapters">
+    <button data-go="0">01 Introduction</button><button data-go="1">02 Problem</button><button data-go="2">03 Approach</button><button data-go="3">04 Deep dive</button><button data-go="4">05 Finish</button>
+  </div>
+  <span class="count" id="count">1 / 1</span>
+  <button class="nav" id="prev" aria-label="Previous slide">‹</button>
+  <button class="nav" id="next" aria-label="Next slide">›</button>
+</nav>
+</main>
+<p class="hint">← → or Space to move · F for full screen</p>
+<script src="script.js"></script>
+</body>
+</html>
